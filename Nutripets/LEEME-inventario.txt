@@ -1,0 +1,18 @@
+# Nutripets - Prototipo de gestión de inventario
+
+## Cómo ejecutar
+1. Descomprime la carpeta completa.
+2. Abre `Pagina web Nutripets.html` para ver la página pública.
+3. En el menú selecciona **Administrar inventario**, o abre directamente `inventario.html`.
+4. Para probar: registra un producto, edítalo, registra una entrada y una salida. Comprueba que no permite retirar más unidades de las disponibles.
+
+## Funciones incluidas
+- Registro, edición y eliminación de productos.
+- Búsqueda y filtro por categoría.
+- Resumen de productos, unidades, categorías y stock bajo.
+- Registro de entradas y salidas con fecha y observación.
+- Validación de cantidades y prevención de inventario negativo.
+- Persistencia local en el navegador mediante `localStorage`.
+
+## Alcance y limitación
+Esta entrega es un prototipo front-end para demostración en un solo navegador. `localStorage` no es una base de datos central, no ofrece usuarios/roles ni sincronización entre equipos. Si la guía o el tutor exige persistencia multiusuario, autenticación o MySQL, estos componentes deben desarrollarse y probarse en una etapa posterior. No presentar esta versión como sistema productivo ni afirmar que cumple por sí sola TRL5 sin evidencias de validación en el entorno relevante.
