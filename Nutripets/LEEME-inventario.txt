@@ -1,18 +1,25 @@
-# Nutripets - Prototipo de gestión de inventario
+NUTRIPETS – PANEL DE INVENTARIO CON MONGODB
 
-## Cómo ejecutar
-1. Descomprime la carpeta completa.
-2. Abre `Pagina web Nutripets.html` para ver la página pública.
-3. En el menú selecciona **Administrar inventario**, o abre directamente `inventario.html`.
-4. Para probar: registra un producto, edítalo, registra una entrada y una salida. Comprueba que no permite retirar más unidades de las disponibles.
+REQUISITOS
+- Node.js LTS instalado.
+- MongoDB Community Server instalado y su servicio iniciado, o una URI de MongoDB Atlas.
 
-## Funciones incluidas
-- Registro, edición y eliminación de productos.
-- Búsqueda y filtro por categoría.
-- Resumen de productos, unidades, categorías y stock bajo.
-- Registro de entradas y salidas con fecha y observación.
-- Validación de cantidades y prevención de inventario negativo.
-- Persistencia local en el navegador mediante `localStorage`.
+CONFIGURACIÓN (solo la primera vez)
+1. Abre esta carpeta del proyecto en VS Code.
+2. En la terminal, ejecuta: npm install
+3. Copia el archivo .env.example y renómbralo a .env.
+   En Windows puedes copiarlo y pegarlo con el nombre .env.
+4. Abre .env y verifica MONGODB_URI.
+   MongoDB local: mongodb://127.0.0.1:27017/nutripets
+   Atlas: pega la cadena de conexión de tu clúster y reemplaza usuario/clave.
+5. Ejecuta: npm start
+6. En el navegador abre: http://localhost:3000
+7. En el menú de Nutripets, entra a Administrar inventario.
 
-## Alcance y limitación
-Esta entrega es un prototipo front-end para demostración en un solo navegador. `localStorage` no es una base de datos central, no ofrece usuarios/roles ni sincronización entre equipos. Si la guía o el tutor exige persistencia multiusuario, autenticación o MySQL, estos componentes deben desarrollarse y probarse en una etapa posterior. No presentar esta versión como sistema productivo ni afirmar que cumple por sí sola TRL5 sin evidencias de validación en el entorno relevante.
+IMPORTANTE
+- No abras inventario.html haciendo doble clic (file://). Debes abrirlo desde localhost:3000.
+- No publiques el archivo .env ni contraseñas en GitHub. Está excluido por .gitignore.
+- La API está en server.js y los modelos de MongoDB en la carpeta models.
+- La API permite consultar, registrar, editar y eliminar productos; registrar entradas y salidas; y consultar movimientos.
+- Los productos y movimientos se guardan en MongoDB. Ya no se utiliza localStorage para el inventario.
+- Si MongoDB local no inicia, revisa que el servicio MongoDB esté ejecutándose.
